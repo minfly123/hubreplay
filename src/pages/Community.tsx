@@ -10,6 +10,7 @@ import {
   Newspaper,
   Sparkles,
   Instagram,
+  Music2,
   MessagesSquare,
   MapPin,
   MessageCircle,
@@ -18,8 +19,26 @@ import {
 
 const WA_GROUP_URL = "https://chat.whatsapp.com/EXtrxP0C1fN3aUv22LWa9M";
 
-const INSTAGRAM_URL =
-  "https://www.instagram.com/arcanove48_ofc?igsi=MTVpc2N1NGEzbTdicA==";
+const OFFICIAL_SOCIALS = [
+  {
+    name: "X",
+    handle: "@arcanove48_ofc",
+    url: "https://x.com/arcanove48_ofc",
+    icon: null,
+  },
+  {
+    name: "TikTok",
+    handle: "@arcanove48_ofc1",
+    url: "https://tiktok.com/@arcanove48_ofc1",
+    icon: Music2,
+  },
+  {
+    name: "Instagram",
+    handle: "@arcanove48_ofc",
+    url: "https://www.instagram.com/arcanove48_ofc?fqnt=MTVpc2N1NGEzbTdicA==",
+    icon: Instagram,
+  },
+];
 
 const HIGHLIGHTS = [
   {
@@ -100,6 +119,19 @@ const Community = () => {
           </div>
         </section>
 
+        <section className="glass-card p-6 sm:p-8 space-y-4" aria-labelledby="community-origin-title">
+          <h2 id="community-origin-title" className="text-xl font-display font-semibold text-foreground flex items-center gap-2">
+            <MapPin className="w-5 h-5 text-primary" />
+            Tentang Arcanove48
+          </h2>
+          <p className="text-muted-foreground text-sm leading-relaxed">
+            Arcanove48 berdiri di Jakarta Pusat pada 9 Agustus 2024.
+          </p>
+          <blockquote className="border-l-2 border-primary pl-4 text-foreground font-medium leading-relaxed">
+            “a united by love, Inspired by dreams, driven by passion.”
+          </blockquote>
+        </section>
+
         <section className="space-y-4">
           <h2 className="text-xl font-display font-semibold text-foreground flex items-center gap-2">
             <Sparkles className="w-5 h-5 text-primary" />
@@ -132,22 +164,33 @@ const Community = () => {
           </p>
         </section>
 
-        <section className="glass-card p-6 space-y-4 text-center">
-          <h2 className="text-xl font-display font-semibold text-foreground">
-            Ikuti Sosial Media Kami
+        <section className="glass-card p-6 space-y-4 text-center" aria-labelledby="official-social-title">
+          <h2 id="official-social-title" className="text-xl font-display font-semibold text-foreground">
+            OFFICIAL SOSIAL MEDIA
           </h2>
           <p className="text-muted-foreground text-sm">
-            Update komunitas, info theater, dan konten seru setiap hari.
+            Ikuti akun resmi Arcanove48 untuk update komunitas, info theater, dan konten seru.
           </p>
-          <a
-            href={INSTAGRAM_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-5 py-3 rounded-xl gradient-primary text-primary-foreground font-semibold glow-primary"
-          >
-            <Instagram className="w-5 h-5" />
-            @arcanove48_ofc
-          </a>
+          <div className="grid gap-3 sm:grid-cols-3">
+            {OFFICIAL_SOCIALS.map(({ name, handle, url, icon: Icon }) => (
+              <a
+                key={name}
+                href={url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Buka akun resmi Arcanove48 di ${name}: ${handle}`}
+                className="flex items-center justify-center gap-3 rounded-xl border border-border bg-secondary/60 px-4 py-3 text-left transition-colors hover:bg-secondary"
+              >
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                  {Icon ? <Icon className="h-5 w-5" /> : <span className="text-lg font-bold">X</span>}
+                </span>
+                <span className="min-w-0">
+                  <span className="block font-semibold text-foreground">{name}</span>
+                  <span className="block truncate text-xs text-muted-foreground">{handle}</span>
+                </span>
+              </a>
+            ))}
+          </div>
           <div>
             <a
               href={WA_GROUP_URL}
