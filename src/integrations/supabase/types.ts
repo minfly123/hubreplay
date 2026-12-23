@@ -20,6 +20,7 @@ export type Database = {
           key: string
           value: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           key: string
@@ -41,6 +42,7 @@ export type Database = {
           type: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           created_at?: string
@@ -68,6 +70,7 @@ export type Database = {
           user_id: string
           username: string
         }
+        ComputedFields: never
         Insert: {
           content: string
           created_at?: string
@@ -106,6 +109,7 @@ export type Database = {
           type: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by?: string | null
@@ -137,6 +141,7 @@ export type Database = {
           id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           claimed_at?: string
           gift_id: string
@@ -169,6 +174,7 @@ export type Database = {
           replay_id: string
           token: string
         }
+        ComputedFields: never
         Insert: {
           claimed_count?: number
           created_at?: string
@@ -206,6 +212,7 @@ export type Database = {
           prize_name: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           claimed?: boolean
           created_at?: string
@@ -237,6 +244,7 @@ export type Database = {
           is_used: boolean
           token: string
         }
+        ComputedFields: never
         Insert: {
           activated_at?: string | null
           activated_by?: string | null
@@ -270,6 +278,7 @@ export type Database = {
           playlist_id: string
           replay_id: string
         }
+        ComputedFields: never
         Insert: {
           added_at?: string
           id?: string
@@ -308,6 +317,7 @@ export type Database = {
           token: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by: string
@@ -334,6 +344,7 @@ export type Database = {
           user_id: string
           username: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email?: string | null
@@ -359,6 +370,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -390,7 +402,7 @@ export type Database = {
           banner: string | null
           created_at: string
           id: string
-          members: Json
+          members: NonNullable<Json>
           poster: string | null
           replay_id: string
           show_date: string | null
@@ -399,11 +411,12 @@ export type Database = {
           show_title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           banner?: string | null
           created_at?: string
           id?: string
-          members?: Json
+          members?: NonNullable<Json>
           poster?: string | null
           replay_id: string
           show_date?: string | null
@@ -416,7 +429,7 @@ export type Database = {
           banner?: string | null
           created_at?: string
           id?: string
-          members?: Json
+          members?: NonNullable<Json>
           poster?: string | null
           replay_id?: string
           show_date?: string | null
@@ -446,6 +459,7 @@ export type Database = {
           used_at: string | null
           used_by: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           expires_at?: string
@@ -484,6 +498,7 @@ export type Database = {
           unlocked_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           replay_id: string
@@ -521,6 +536,7 @@ export type Database = {
           user_id: string
           viewed_at: string
         }
+        ComputedFields: never
         Insert: {
           replay_id: string
           user_id: string
@@ -552,6 +568,7 @@ export type Database = {
           updated_at: string
           youtube_url: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -585,6 +602,7 @@ export type Database = {
           target_role: Database["public"]["Enums"]["app_role"]
           token: string
         }
+        ComputedFields: never
         Insert: {
           activated_at?: string | null
           activated_by?: string | null
@@ -615,6 +633,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           balance?: number
           created_at?: string
@@ -639,6 +658,7 @@ export type Database = {
           playlist_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           added_at?: string
           custom_name?: string | null
@@ -669,6 +689,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role?: Database["public"]["Enums"]["app_role"]
