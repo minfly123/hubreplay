@@ -36,19 +36,15 @@ jobs:
         run: npm run build
         env:
           VITE_SUPABASE_URL: "https://bokzcdywhyfzjrzmfyun.supabase.co"
-          VITE_SUPABASE_PUBLISHABLE_KEY: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJIUzI1NiIsInJlZiI6ImJva3pjZHl3aHlmempyemZ5dW4iLCJyb2xlIjoiYW5vbiIsImlhdCI6MTc3MTk1NzI2OCwiZXhwIjoyMDg3NTMzMjY4fQ.Ip7Oud8gLA52P6pjr-iPrFpuIZyusd568jUy-h_tlwM"
+          VITE_SUPABASE_PUBLISHABLE_KEY: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJvbGUiOiJhbm9uIiwiaWF0IjoxNzcxOTU3MjY4LCJleHAiOjIwODc1MzMyNjh9.Ip7Oud8gLA52P6pjr-iPrFpuIZyusd568jUy-h_tlwM"
           VITE_SUPABASE_PROJECT_ID: "bokzcdywhyfzjrzmfyun"
 
-      # A unique artifact name prevents reruns from leaving multiple
-      # github-pages artifacts that make deploy-pages fail.
+      # Keep the Pages artifact name at its required default.
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
           path: ./dist
 
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
-        with:
-          artifact_name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
